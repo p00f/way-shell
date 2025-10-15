@@ -276,6 +276,18 @@ static void do_scan(GtkButton *button, QuickSettingsGridWifiMenu *self) {
     gtk_spinner_start(self->spinner);
 
     // start an async scan
+    if (!NM_IS_DEVICE_WIFI(self->dev)) {
+        g_debug("Device is not a valid WiFi device");
+        return;
+    }
+
+    // Check if device is available for scanning
+    NMDeviceState state = nm_device_get_state(NM_DEVICE(self->dev));
+    if (state <= NM_DEVICE_STATE_DISCONNECTED) {
+        g_debug("WiFi device not in scannable state: %d", state);
+        return;
+    }
+
     nm_device_wifi_request_scan_async(
         self->dev, self->cancel_scan,
         quick_settings_grid_wifi_menu_on_scan_done, self);

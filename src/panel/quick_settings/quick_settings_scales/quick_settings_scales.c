@@ -406,14 +406,14 @@ static void quick_settings_scales_init_layout(QuickSettingsScales *self) {
     // default source setup
     self->default_source_container =
         GTK_BOX(gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0));
-    gtk_widget_set_name(GTK_WIDGET(self->default_source_scale),
-                        "default-source-container");
 
     // start source as hidden
     gtk_widget_set_visible(GTK_WIDGET(self->default_source_container), false);
 
     self->default_source_scale = GTK_SCALE(
         gtk_scale_new_with_range(GTK_ORIENTATION_HORIZONTAL, 0, 1, 0.05));
+    gtk_widget_set_name(GTK_WIDGET(self->default_source_scale),
+                        "default-source-container");
     gtk_widget_set_hexpand(GTK_WIDGET(self->default_source_scale), true);
 
     self->default_source_button = GTK_BUTTON(

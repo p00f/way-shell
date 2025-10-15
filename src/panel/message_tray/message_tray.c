@@ -17,7 +17,9 @@ enum signals {
     message_tray_will_hide,
     // the message tray is now hidden.
     message_tray_hidden,
-
+    message_tray_req_open,
+    message_tray_req_close,
+    message_tray_req_shrink,
     signals_n
 };
 
@@ -74,6 +76,17 @@ static void message_tray_class_init(MessageTrayClass *klass) {
     signals[message_tray_hidden] =
         g_signal_new("message-tray-hidden", G_TYPE_FROM_CLASS(object_class),
                      G_SIGNAL_RUN_FIRST, 0, NULL, NULL, NULL, G_TYPE_NONE, 0);
+    signals[message_tray_req_open] = g_signal_new(
+            "message-tray-req-open", G_TYPE_FROM_CLASS(object_class),
+            G_SIGNAL_RUN_FIRST | G_SIGNAL_ACTION, 0, NULL, NULL, NULL, G_TYPE_NONE, 0);
+
+    signals[message_tray_req_close] = g_signal_new(
+            "message-tray-req-close", G_TYPE_FROM_CLASS(object_class),
+            G_SIGNAL_RUN_FIRST | G_SIGNAL_ACTION, 0, NULL, NULL, NULL, G_TYPE_NONE, 0);
+
+    signals[message_tray_req_shrink] = g_signal_new(
+            "message-tray-req-shrink", G_TYPE_FROM_CLASS(object_class),
+            G_SIGNAL_RUN_FIRST | G_SIGNAL_ACTION, 0, NULL, NULL, NULL, G_TYPE_NONE, 0);
 };
 
 static void animation_close_done(AdwAnimation *animation, MessageTray *self) {
